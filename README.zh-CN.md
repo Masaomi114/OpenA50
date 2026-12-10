@@ -1,8 +1,9 @@
+<p align="center"><a href="README.md">English</a> &nbsp;|&nbsp; <b>简体中文</b></p>
+
 # OpenA50
 
 **ASTRO A50 Gen 4** 无线耳机和基站（USB VID `9886` / PID `002C`）的开源 Windows 控制程序：比 Astro Command Center 启动快、连接稳，还带一个后台诊断记录器，用来排查掉线、拨了关机没关、电量不准这类问题。
 
-[English](README.md)
 
 > **非官方项目。** OpenA50 和 Logitech、ASTRO Gaming 没有任何关系，也没有得到它们的认可或支持。“ASTRO”“A50”是各自所有者的商标，这里只用来说明支持哪款硬件。
 > 程序用逆向得到的命令和基站通信，**风险自负**。不提供固件升级，升级请用官方程序。

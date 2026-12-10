@@ -1,10 +1,11 @@
+<p align="center"><b>English</b> &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
+
 # OpenA50
 
 A lightweight, open-source Windows app for the **ASTRO A50 Gen 4** wireless headset and base station
 (USB VID `9886` / PID `002C`) — a fast replacement for Astro Command Center, plus a diagnostics recorder
 for dropouts, "won't switch off" and battery problems.
 
-[中文说明](README.zh-CN.md)
 
 > **Unofficial.** OpenA50 is not affiliated with, endorsed by, or supported by Logitech or ASTRO Gaming.
 > "ASTRO" and "A50" are trademarks of their owners and are used here only to say which hardware this works with.
