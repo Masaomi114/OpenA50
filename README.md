@@ -1,11 +1,16 @@
-<p align="center"><b>English</b> &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
+<p align="right"><b>English</b> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
 
-# OpenA50
+<p align="center"><img src="docs/images/logo.svg" width="112" alt="OpenA50"></p>
 
-A lightweight, open-source Windows app for the **ASTRO A50 Gen 4** wireless headset and base station
-(USB VID `9886` / PID `002C`) — a fast replacement for Astro Command Center, plus a diagnostics recorder
-for dropouts, "won't switch off" and battery problems.
+<h1 align="center">OpenA50</h1>
 
+<p align="center">A fast, open-source control app and diagnostics recorder<br>for the <b>ASTRO A50 Gen 4</b> wireless headset on Windows.</p>
+
+<p align="center"><a href="https://github.com/Masaomi114/OpenA50/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Masaomi114/OpenA50?style=flat-square&color=f25c00"></a> <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows11&logoColor=white"> <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&logo=dotnet&logoColor=white"> <img alt="zh / en" src="https://img.shields.io/badge/UI-中文%20%7C%20English-555?style=flat-square"> <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/github/license/Masaomi114/OpenA50?style=flat-square&color=2ea44f"></a></p>
+
+<p align="center"><a href="https://github.com/Masaomi114/OpenA50/releases/latest"><b>⬇ Download</b></a> &nbsp;·&nbsp; <a href="#features">Features</a> &nbsp;·&nbsp; <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp; <a href="#install--use">Install</a> &nbsp;·&nbsp; <a href="docs/protocol.md">Protocol notes</a></p>
+
+<p align="center"><img src="docs/images/home-en.png" width="760" alt="OpenA50"></p>
 
 > **Unofficial.** OpenA50 is not affiliated with, endorsed by, or supported by Logitech or ASTRO Gaming.
 > "ASTRO" and "A50" are trademarks of their owners and are used here only to say which hardware this works with.
@@ -28,6 +33,19 @@ for dropouts, "won't switch off" and battery problems.
   - battery/status chart and timeline; Windows notifications for problems.
 - **Chinese and English** UI (Settings → Language, or follow Windows).
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/eq-en.png" alt="Equalizer & preset library"><p align="center"><sub>Equalizer & preset library</sub></p></td>
+    <td width="50%"><img src="docs/images/voice-en.png" alt="Voice settings"><p align="center"><sub>Voice settings</sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/diag-en.png" alt="Diagnostics"><p align="center"><sub>Diagnostics</sub></p></td>
+    <td width="50%" align="center"><img src="docs/images/flyout-en.png" width="300" alt="Compact tray panel"><p align="center"><sub>Compact tray panel</sub></p></td>
+  </tr>
+</table>
+
 ## Requirements
 
 - Windows 10/11, x64
@@ -37,7 +55,7 @@ for dropouts, "won't switch off" and battery problems.
 
 ## Install / use
 
-1. Download a release (or build it, below) and keep `web\` next to `OpenA50.exe`.
+1. Download `OpenA50-<version>-win-x64.zip` from [Releases](https://github.com/Masaomi114/OpenA50/releases/latest) and unzip it anywhere (or build it, below). Keep the `web\` folder next to `OpenA50.exe`.
 2. **Quit Astro Command Center / G HUB first.** Only one program may talk to the base at a time — two clients sending commands at once can hang the base until you replug it.
 3. Run `OpenA50.exe`. Closing the window minimizes to the tray; right-click the tray icon → Exit to quit.
 4. On first run from a non-development folder it enables "Start with Windows" (a shortcut in the Startup folder, minimized). Turn it off in Settings or the tray menu.

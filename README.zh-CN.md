@@ -1,9 +1,16 @@
-<p align="center"><a href="README.md">English</a> &nbsp;|&nbsp; <b>简体中文</b></p>
+<p align="right"><a href="README.md">English</a> &nbsp;·&nbsp; <b>简体中文</b></p>
 
-# OpenA50
+<p align="center"><img src="docs/images/logo.svg" width="112" alt="OpenA50"></p>
 
-**ASTRO A50 Gen 4** 无线耳机和基站（USB VID `9886` / PID `002C`）的开源 Windows 控制程序：比 Astro Command Center 启动快、连接稳，还带一个后台诊断记录器，用来排查掉线、拨了关机没关、电量不准这类问题。
+<h1 align="center">OpenA50</h1>
 
+<p align="center"><b>ASTRO A50 Gen 4</b> 无线耳机的开源 Windows 控制程序<br>启动快、连接稳，还能在后台记录掉线和电量问题。</p>
+
+<p align="center"><a href="https://github.com/Masaomi114/OpenA50/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Masaomi114/OpenA50?style=flat-square&color=f25c00"></a> <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows11&logoColor=white"> <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&logo=dotnet&logoColor=white"> <img alt="zh / en" src="https://img.shields.io/badge/UI-中文%20%7C%20English-555?style=flat-square"> <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/github/license/Masaomi114/OpenA50?style=flat-square&color=2ea44f"></a></p>
+
+<p align="center"><a href="https://github.com/Masaomi114/OpenA50/releases/latest"><b>⬇ 下载</b></a> &nbsp;·&nbsp; <a href="#功能">功能</a> &nbsp;·&nbsp; <a href="#截图">截图</a> &nbsp;·&nbsp; <a href="#使用">使用</a> &nbsp;·&nbsp; <a href="docs/protocol.zh-CN.md">协议笔记</a></p>
+
+<p align="center"><img src="docs/images/home-zh.png" width="760" alt="OpenA50"></p>
 
 > **非官方项目。** OpenA50 和 Logitech、ASTRO Gaming 没有任何关系，也没有得到它们的认可或支持。“ASTRO”“A50”是各自所有者的商标，这里只用来说明支持哪款硬件。
 > 程序用逆向得到的命令和基站通信，**风险自负**。不提供固件升级，升级请用官方程序。
@@ -24,6 +31,19 @@
   - 电量 / 状态曲线和时间线；出问题时弹 Windows 通知。
 - **中英双语**（设置 → 语言，或跟随 Windows）。
 
+## 截图
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/eq-zh.png" alt="均衡器和预设库"><p align="center"><sub>均衡器和预设库</sub></p></td>
+    <td width="50%"><img src="docs/images/voice-zh.png" alt="语音设置"><p align="center"><sub>语音设置</sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/diag-zh.png" alt="诊断"><p align="center"><sub>诊断</sub></p></td>
+    <td width="50%" align="center"><img src="docs/images/flyout-zh.png" width="300" alt="托盘小面板"><p align="center"><sub>托盘小面板</sub></p></td>
+  </tr>
+</table>
+
 ## 运行环境
 
 - Windows 10/11，x64
@@ -33,7 +53,7 @@
 
 ## 使用
 
-1. 下载发布版（或按下面的方法自己编译），`web\` 文件夹要和 `OpenA50.exe` 放在一起。
+1. 从 [Releases](https://github.com/Masaomi114/OpenA50/releases/latest) 下载 `OpenA50-<版本>-win-x64.zip`，解压到任意位置（或按下面的方法自己编译）。`web\` 文件夹要和 `OpenA50.exe` 放在一起。
 2. **先退出 Astro Command Center / G HUB。** 同一时间只能有一个程序和基站通信，两个程序同时发命令可能把基站卡死，只能拔插恢复。
 3. 运行 `OpenA50.exe`。点 × 是收进托盘；彻底退出请右键托盘图标选“退出”。
 4. 第一次从非开发目录运行时会打开“开机自动启动”（在“启动”文件夹放一个最小化启动的快捷方式），可以在设置页或托盘菜单里关掉。

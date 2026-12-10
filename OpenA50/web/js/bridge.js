@@ -1,4 +1,5 @@
 // 与 C# 宿主通信。在普通浏览器里打开时（没有 WebView2），自动切换到模拟设备，方便调界面。
+import { t as tr } from './i18n.js';
 
 const listeners = new Set();
 const pending = new Map();
@@ -6,6 +7,10 @@ let seq = 0;
 
 const host = window.chrome?.webview;
 export const isMock = !host;
+// 模拟模式下没有窗口的云母背景，给页面一个底色（截图、调界面用）
+if (isMock) document.documentElement.classList.add('mock');
+// ?shot：给 README 截图用，关掉过渡动画，保证截到的是最终画面
+if (isMock && new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');
 
 export function onState(fn) { listeners.add(fn); }
 function emit(state) { for (const fn of listeners) fn(state); }
@@ -43,13 +48,13 @@ if (host) host.addEventListener('message', e => onMessage(e.data));
 
 const mock = {
   state: {
-    connected: true, headsetOnline: true, status: '已连接', battery: '96%', headset: '开机',
-    firmware: '基站固件 40372.43 · 耳机固件 39964.43', message: '', dirty: false, activePreset: 3,
+    connected: true, headsetOnline: true, status: tr('已连接', 'Connected'), battery: '96%', headset: tr('开机', 'On'),
+    firmware: tr('基站固件 40372.43 · 耳机固件 39964.43', 'Base firmware 40372.43 · Headset firmware 39964.43'), message: '', dirty: false, activePreset: 3,
     presets: [{ index: 1, name: 'ASTRO' }, { index: 2, name: 'PRO' }, { index: 3, name: 'STUDIO' }],
     bands: [
-      { band: 1, gain: 0, hz: 130, bw: 0 }, { band: 2, gain: 0, hz: 399, bw: 2867 },
-      { band: 3, gain: 0, hz: 2500, bw: 2048 }, { band: 4, gain: 0, hz: 6500, bw: 2048 },
-      { band: 5, gain: 0, hz: 8000, bw: 0 },
+      { band: 1, gain: 0, hz: 95, bw: 0 }, { band: 2, gain: 0, hz: 419, bw: 4096 },
+      { band: 3, gain: 0, hz: 783, bw: 8192 }, { band: 4, gain: 5, hz: 3499, bw: 4096 },
+      { band: 5, gain: 7, hz: 6100, bw: 0 },
     ],
     noiseGate: 0, micLevel: 100, sideTone: 0, balance: 128, alertVolume: 50, autoStart: true,
     notify: true, headsetLog: true, theme: 'auto', accent: { light: '#005fb8', dark: '#60cdff' }, dataPath: 'C:\\Users\\you\\AppData\\Local\\OpenA50\\data\\opena50.db',
@@ -57,7 +62,7 @@ const mock = {
   presetBands: {
     1: [[3, 100, 0], [1, 400, 3000], [-1, 1500, 2500], [2, 5000, 2500], [3, 10000, 0]],
     2: [[-5, 200, 0], [7, 4200, 2867], [-5, 7500, 2048], [6, 7800, 2048], [1, 5000, 0]],
-    3: [[0, 130, 0], [0, 399, 2867], [0, 2500, 2048], [0, 6500, 2048], [0, 8000, 0]],
+    3: [[0, 95, 0], [0, 419, 4096], [0, 783, 8192], [5, 3499, 4096], [7, 6100, 0]],
   },
   library: [
     ['astro', 'ASTRO', [6, -5, 0, 7, 7], [90, 406, 783, 4001, 7001], [0, 8192, 8192, 8192, 0]],
@@ -75,7 +80,7 @@ const mock = {
       case 'selectPreset':
         s.activePreset = p.preset;
         s.bands = this.presetBands[p.preset].map(([gain, hz, bw], i) => ({ band: i + 1, gain, hz, bw }));
-        s.message = `已切换到 ${s.presets[p.preset - 1].name}`;
+        s.message = tr(`已切换到 ${s.presets[p.preset - 1].name}`, `Switched to ${s.presets[p.preset - 1].name}`);
         break;
       case 'setGain': s.bands[p.band - 1].gain = p.gain; s.dirty = true; if (s.audition) s.audition.changed = true; break;
       case 'resetEq': s.bands.forEach(b => (b.gain = 0)); s.dirty = true; break;
@@ -85,7 +90,7 @@ const mock = {
       case 'setSideTone': s.sideTone = p.value; s.dirty = true; break;
       case 'setBalance': s.balance = p.value; s.dirty = true; break;
       case 'setAlertVolume': s.alertVolume = p.value; s.dirty = true; break;
-      case 'save': s.dirty = false; s.audition = null; s.message = '已保存到耳机，断电也不会丢'; break;
+      case 'save': s.dirty = false; s.audition = null; s.message = tr('已保存到耳机，断电也不会丢', 'Saved to the headset; it survives power-off'); break;
       case 'setAutoStart': s.autoStart = p.value; break;
       case 'refresh': break;
       case 'setNotify': s.notify = p.value; break;
@@ -168,15 +173,15 @@ function mockDiag() {
     rows.push([t, !baseLost, baseLost ? null : !dropout, baseLost ? null : docked, baseLost || dropout ? null : Math.round(bat),
       baseLost ? null : docked && bat < 100, !baseLost, !baseLost, null]);
   }
-  ev(now - 50 * 3600e3, 'battery_jump', 'warn', '电量跳变 41% → 30%', '2 分 10 秒 内电量掉了 11%，而耳机没有在充电。',
-    '电量计（BQ27421）的估算不准，或者电池老化后在负载变化时电压骤降。', '把耳机完整充满一次，再连续使用到自动关机。', { from: 41, to: 30 });
-  ev(now - 40 * 3600e3, 'app_exit', 'info', 'OpenA50 退出', '程序停止记录。');
-  ev(now - 37 * 3600e3, 'app_start', 'info', 'OpenA50 启动', '程序开始记录。');
-  ev(now - 5 * 3600e3, 'base_lost', 'error', '基站断开了', '基站（USB 设备）从系统里消失了，耳机的声音和控制都会中断。',
-    'USB 线松动、接口接触不良、USB 集线器/前置面板供电不足，或者基站自己重启了。', '换到机箱背后的 USB 口直接连接。', { reason: 'removed' });
-  ev(now - 5 * 3600e3 + 4 * 60e3, 'base_back', 'info', '基站重新连接（断开了 4 分 0 秒）', '基站重新出现并连接成功。');
-  ev(now - 2.5 * 3600e3 + 60e3, 'hs_dropout', 'warn', '耳机短暂掉线 1 分 0 秒', '耳机离线 1 分 0 秒 后又自己回来了（离线前电量 62%，回来后 62%）。',
-    '离基站太远、中间有墙或金属遮挡、2.4G 干扰。', '把基站放在开阔位置。', { gapMs: 60000 });
+  ev(now - 50 * 3600e3, 'battery_jump', 'warn', tr('电量跳变 41% → 30%', 'Battery jumped 41% → 30%'), tr('2 分 10 秒 内电量掉了 11%，而耳机没有在充电。', 'The battery dropped 11% within 2 min 10 s while not charging.'),
+    tr('电量计（BQ27421）的估算不准，或者电池老化后在负载变化时电压骤降。', 'The fuel gauge (BQ27421) estimate is off, or an aging battery sags under load.'), tr('把耳机完整充满一次，再连续使用到自动关机。', 'Charge fully once, then use it until it shuts off by itself.'), { from: 41, to: 30 });
+  ev(now - 40 * 3600e3, 'app_exit', 'info', tr('OpenA50 退出', 'OpenA50 exited'), tr('程序停止记录。', 'Recording stopped.'));
+  ev(now - 37 * 3600e3, 'app_start', 'info', tr('OpenA50 启动', 'OpenA50 started'), tr('程序开始记录。', 'Recording started.'));
+  ev(now - 5 * 3600e3, 'base_lost', 'error', tr('基站断开了', 'Base station disconnected'), tr('基站（USB 设备）从系统里消失了，耳机的声音和控制都会中断。', 'The base station (USB device) disappeared from Windows; audio and control are interrupted.'),
+    tr('USB 线松动、接口接触不良、USB 集线器/前置面板供电不足，或者基站自己重启了。', 'Loose USB cable, poor port contact, an underpowered hub/front panel, or the base restarted itself.'), tr('换到机箱背后的 USB 口直接连接。', 'Plug it directly into a rear USB port.'), { reason: 'removed' });
+  ev(now - 5 * 3600e3 + 4 * 60e3, 'base_back', 'info', tr('基站重新连接（断开了 4 分 0 秒）', 'Base station reconnected (was gone 4 min 0 s)'), tr('基站重新出现并连接成功。', 'The base station reappeared and connected.'));
+  ev(now - 2.5 * 3600e3 + 60e3, 'hs_dropout', 'warn', tr('耳机短暂掉线 1 分 0 秒', 'Headset dropped out for 1 min 0 s'), tr('耳机离线 1 分 0 秒 后又自己回来了（离线前电量 62%，回来后 62%）。', 'The headset was offline for 1 min 0 s and came back by itself (battery 62% before and after).'),
+    tr('离基站太远、中间有墙或金属遮挡、2.4G 干扰。', 'Too far from the base, walls or metal in between, or 2.4 GHz interference.'), tr('把基站放在开阔位置。', 'Put the base somewhere open.'), { gapMs: 60000 });
   events.sort((a, b) => b.ts - a.ts);
   return (diagCache = { rows, events });
 }

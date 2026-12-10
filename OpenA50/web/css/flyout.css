@@ -3,6 +3,8 @@
 body { overflow: hidden; }
 #fly { width: 100%; padding: 16px 16px 0; animation: fly-in .28s cubic-bezier(.1, .9, .2, 1); }
 #fly.replay { animation: none; }
+/* 浏览器模拟模式：按小面板窗口的实际宽度排版（截图用） */
+html.mock #fly { width: 360px; }
 @keyframes fly-in { from { opacity: 0; transform: translateY(18px); } }
 
 .f-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }

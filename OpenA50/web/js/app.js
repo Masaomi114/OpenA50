@@ -198,6 +198,8 @@ diag = diagPage({ call, onEvent, toast });
 applyMainTips();
 initTips();
 showPage(startPage);
+// 地址里的 #eq 等会让浏览器滚到同名元素上，打开时回到顶部
+requestAnimationFrame(() => { scrollTo(0, 0); document.querySelectorAll('main, .page, .page-inner').forEach(e => (e.scrollTop = 0)); });
 
 onState(render);
 call('getState');

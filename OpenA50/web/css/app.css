@@ -51,6 +51,11 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+/* 浏览器模拟模式（没有窗口材质）：给一个和 Windows 11 窗口接近的底色 */
+html.mock { background: #f3f3f3; }
+@media (prefers-color-scheme: dark) { html.mock { background: #202020; } }
+html.shot *, html.shot *::before, html.shot *::after { transition: none !important; animation: none !important; }
+
 html, body {
   margin: 0;
   height: 100%;
