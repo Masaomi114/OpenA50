@@ -1,0 +1,6 @@
+<Application x:Class="OpenA50.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <!-- 界面在 web/ 目录的网页里，这里没有 WPF 样式 -->
+</Application>

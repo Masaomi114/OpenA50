@@ -1,0 +1,68 @@
+/* 托盘小面板：窗口本身是亚克力材质，页面透明；尺寸由页面告诉程序。 */
+
+body { overflow: hidden; }
+#fly { width: 100%; padding: 16px 16px 0; animation: fly-in .28s cubic-bezier(.1, .9, .2, 1); }
+#fly.replay { animation: none; }
+@keyframes fly-in { from { opacity: 0; transform: translateY(18px); } }
+
+.f-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.f-ring {
+  --pct: 0; --ring: var(--green);
+  width: 52px; height: 52px; border-radius: 50%; flex: none; position: relative; display: grid; place-items: center;
+}
+.f-ring::before {  /* 圆环：用遮罩挖空中间，透出亚克力底 */
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--ring) calc(var(--pct) * 1%), var(--fill-hover) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+}
+.f-ring span { position: relative; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.f-bolt { position: absolute; bottom: 6px; width: 10px; height: 10px; color: var(--label); display: none; }
+.f-ring.charging .f-bolt { display: block; }
+.f-dev { flex: 1; min-width: 0; }
+.f-name { font-size: 15px; font-weight: 600; }
+.f-sub { font-size: 12px; color: var(--secondary); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f-iconbtn { width: 32px; height: 32px; border-radius: 4px; display: grid; place-items: center; color: var(--secondary); flex: none; }
+.f-iconbtn:hover { background: var(--fill); color: var(--label); }
+.f-iconbtn svg { width: 16px; height: 16px; }
+
+.f-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+.f-tiles.two { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); margin-bottom: 16px; }
+.f-tile {
+  height: 64px; border-radius: 6px; padding: 9px 11px; text-align: left;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--card); border: 1px solid var(--card-border); background-clip: padding-box;
+  font-size: 12px; color: var(--label); overflow: hidden;
+}
+.f-tile span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100%; }
+.f-tile svg { width: 16px; height: 16px; }
+.f-tile:hover { background: var(--card-hover); }
+.f-tile:active { opacity: .8; }
+.f-tile.on { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.f-tile.on:hover { filter: brightness(1.08); }
+.f-tile:disabled { opacity: .55; }
+
+.f-slider { margin-bottom: 10px; }
+.f-lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--secondary); padding: 0 2px; }
+.f-lbl { align-items: center; min-height: 24px; }
+.f-lbl .head-right { display: flex; align-items: center; gap: 4px; }
+.f-lbl .v { font-variant-numeric: tabular-nums; }
+.f-lbl .reset-btn { width: 22px; height: 22px; }
+.f-slider .slider { height: 30px; }
+
+.f-foot {
+  display: flex; align-items: center; gap: 8px;
+  margin: 8px -16px 0; padding: 0 12px 0 16px; height: 48px;
+  border-top: 1px solid var(--separator); background: var(--fill);
+  font-size: 12px;
+}
+.f-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex: none; }
+.f-dot.warn { background: var(--orange); }
+.f-dot.error { background: var(--red); }
+.f-sum { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--secondary); }
+.f-save { height: 28px; padding: 0 12px; font-size: 12px; display: none; }
+.f-save.show { display: block; }
+.f-link { display: flex; align-items: center; gap: 2px; color: var(--label); padding: 6px 4px 6px 8px; border-radius: 4px; }
+.f-link:hover { background: var(--fill); }
+.f-link svg { width: 12px; height: 12px; }
+
+.toast { bottom: 58px; }

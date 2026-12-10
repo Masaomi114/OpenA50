@@ -1,0 +1,7 @@
+bin/
+obj/
+/data/
+/dist/
+*.user
+.vs/
+__pycache__/

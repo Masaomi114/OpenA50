@@ -1,0 +1,9 @@
+<Window x:Class="OpenA50.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="OpenA50" Width="780" Height="700" MinWidth="420" MinHeight="520"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
+    <!-- 整个界面都在网页里；网页背景透明，透出窗口的云母材质 -->
+    <wv2:WebView2 x:Name="Web"/>
+</Window>

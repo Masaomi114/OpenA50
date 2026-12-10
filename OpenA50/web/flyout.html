@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>OpenA50</title>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/flyout.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-eq" viewBox="0 0 24 24"><path d="M5 4v7M5 15v5M12 4v3M12 11v9M19 4v9M19 17v3"/><circle cx="5" cy="13" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="19" cy="15" r="2"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.6 7l-1 2.5a2.5 2.5 0 0 1-4.3.6L14.5 15h-5l-1.8 2.1a2.5 2.5 0 0 1-4.3-.6l-1-2.5A5 5 0 0 1 7 7z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10h-4"/><path d="M8 5 4 9l4 4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <div id="fly">
+    <header class="f-head">
+      <div class="f-ring" id="f-ring"><span id="f-pct">—</span><svg class="f-bolt"><use href="#i-bolt"/></svg></div>
+      <div class="f-dev">
+        <div class="f-name">Astro A50</div>
+        <div class="f-sub" id="f-sub">正在查找基站…</div>
+      </div>
+      <button class="f-iconbtn" id="f-expand" title="打开完整窗口"><svg><use href="#i-expand"/></svg></button>
+    </header>
+
+    <div class="f-tiles needs-headset" id="f-eq"></div>
+    <div class="f-tiles two needs-headset">
+      <button class="f-tile" id="f-gate"><svg><use href="#i-mic"/></svg><span id="f-gate-label">噪声门</span></button>
+      <button class="f-tile" id="f-switch"><svg><use href="#i-power"/></svg><span id="f-switch-label">拨了关机没关</span></button>
+    </div>
+
+    <div class="f-slider needs-headset">
+      <div class="f-lbl"><span class="name">麦克风音量</span><span class="head-right"><button class="reset-btn" data-reset="mic" title="恢复默认"><svg><use href="#i-undo"/></svg></button><span class="v" id="f-mic-v">—</span></span></div>
+      <div class="slider-line"><svg class="s-icon"><use href="#i-mic"/></svg><div class="slider" id="f-mic"></div></div>
+    </div>
+    <div class="f-slider needs-headset">
+      <div class="f-lbl"><span class="name">开机默认平衡</span><span class="head-right"><button class="reset-btn" data-reset="bal" title="恢复默认"><svg><use href="#i-undo"/></svg></button><span class="v" id="f-bal-v">—</span></span></div>
+      <div class="slider-line"><svg class="s-icon"><use href="#i-chat"/></svg><div class="slider" id="f-bal"></div><svg class="s-icon"><use href="#i-gamepad"/></svg></div>
+    </div>
+
+    <footer class="f-foot">
+      <span class="f-dot" id="f-dot"></span>
+      <span class="f-sum" id="f-sum">正在读取记录…</span>
+      <button class="btn primary f-save" id="f-save">保存</button>
+      <button class="f-link" id="f-diag">诊断<svg><use href="#i-chevron"/></svg></button>
+    </footer>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="js/flyout.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>OpenA50</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- 图标（线条风格） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="5" height="8" rx="2"/><rect x="16" y="13" width="5" height="8" rx="2"/></symbol>
+    <symbol id="i-eq" viewBox="0 0 24 24"><path d="M5 4v7M5 15v5M12 4v3M12 11v9M19 4v9M19 17v3"/><circle cx="5" cy="13" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="19" cy="15" r="2"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1 5.3 5.3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-base" viewBox="0 0 24 24"><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 13V9a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2.5"/><path d="M21.5 10.5v3"/><rect x="5" y="9.5" width="9" height="5" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M8 8l-4 4 4 4"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></symbol>
+    <symbol id="i-speaker-low" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.6 7l-1 2.5a2.5 2.5 0 0 1-4.3.6L14.5 15h-5l-1.8 2.1a2.5 2.5 0 0 1-4.3-.6l-1-2.5A5 5 0 0 1 7 7z"/><path d="M8 10v3M6.5 11.5h3"/><circle cx="16" cy="10.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="12.5" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="11" y="11" width="7" height="6" rx="1"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16"/><path d="m12.5 4.8 3.9-.9 3.6 15.7-3.9.9z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10h-4"/><path d="M8 5 4 9l4 4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></symbol>
+  </svg>
+
+  <div id="app">
+    <div class="toast" id="toast"></div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item" data-value="home" title="概览"><svg><use href="#i-headphones"/></svg><span>概览</span></button>
+      <button class="nav-item" data-value="eq" title="均衡器"><svg><use href="#i-eq"/></svg><span>均衡器</span></button>
+      <button class="nav-item" data-value="voice" title="语音"><svg><use href="#i-mic"/></svg><span>语音</span></button>
+      <button class="nav-item" data-value="diag" title="诊断"><svg><use href="#i-pulse"/></svg><span>诊断</span></button>
+      <div class="nav-spacer"></div>
+      <button class="nav-item" id="btn-collapse" title="收起为小面板"><svg><use href="#i-collapse"/></svg><span>收起为小面板</span></button>
+      <button class="nav-item" data-value="settings" title="设置"><svg><use href="#i-gear"/></svg><span>设置</span></button>
+    </nav>
+
+    <main id="pages">
+      <!-- 概览 -->
+      <section class="page active" data-page="home" data-title="OpenA50"><div class="page-inner">
+        <h1 class="large-title">概览</h1>
+
+        <div class="hero">
+          <div class="hero-art"><svg><use href="#i-headphones"/></svg></div>
+          <div class="hero-text">
+            <div class="hero-name">Astro A50</div>
+            <div class="hero-sub" id="hero-sub">正在查找基站…</div>
+          </div>
+          <div class="batt" id="batt">
+            <div class="batt-icon"><b></b><span class="bolt"><svg><use href="#i-bolt"/></svg></span></div>
+            <span class="batt-pct" id="batt-pct">—</span>
+          </div>
+        </div>
+
+        <div class="group-title">均衡器预设</div>
+        <div class="group needs-headset">
+          <div class="row seg-row"><div class="segmented" id="seg-home"></div></div>
+        </div>
+
+        <div class="group-title">状态</div>
+        <div class="group">
+          <div class="row"><div class="icon" style="--c:#34C759"><svg><use href="#i-headphones"/></svg></div><div class="label">耳机</div><div class="value" id="v-headset">—</div></div>
+          <div class="row"><div class="icon" style="--c:#007AFF"><svg><use href="#i-base"/></svg></div><div class="label">基站</div><div class="value" id="v-base">—</div></div>
+          <div class="row"><div class="icon" style="--c:#30B0C7"><svg><use href="#i-battery"/></svg></div><div class="label">电量</div><div class="value" id="v-battery">—</div></div>
+          <div class="row"><div class="icon" style="--c:#FF9500"><svg><use href="#i-eq"/></svg></div><div class="label">当前 EQ</div><div class="value" id="v-eq">—</div></div>
+        </div>
+        <div class="group-footer" id="fw"></div>
+      </div></section>
+
+      <!-- 均衡器 -->
+      <section class="page" data-page="eq" data-title="均衡器"><div class="page-inner">
+        <h1 class="large-title">均衡器</h1>
+        <div class="group needs-headset">
+          <div class="row seg-row"><div class="segmented" id="seg-eq"></div></div>
+        </div>
+        <div class="audition needs-headset" id="audition" hidden>
+          <div class="au-text"><b id="au-title"></b><span id="au-sub"></span></div>
+          <div class="au-actions">
+            <button class="btn" id="au-undo">撤销</button>
+            <button class="btn" id="au-save">存回库</button>
+            <button class="btn primary" id="au-keep">保留</button>
+          </div>
+        </div>
+        <div class="group eq-card needs-headset"><div class="eq-editor" id="eq"></div></div>
+        <div class="group-footer">拖动圆点调整各频段增益（±7 dB），改动立即生效。曲线根据设备参数计算，仅作参考。</div>
+
+        <div class="group needs-headset">
+          <button class="row action" id="btn-rename"><div class="icon" style="--c:#5856D6"><svg><use href="#i-pencil"/></svg></div><div class="label">重命名此预设</div><div class="value" id="v-preset-name"></div><svg class="chev"><use href="#i-chevron"/></svg></button>
+          <button class="row action" id="btn-reset"><div class="icon" style="--c:#8E8E93"><svg><use href="#i-reset"/></svg></div><div class="label">所有频段归零</div></button>
+        </div>
+
+        <div class="group-title">预设库</div>
+        <div class="group lib-list" id="lib-list"></div>
+        <div class="group">
+          <button class="row action" id="btn-lib-new"><div class="icon" style="--c:#FF9500"><svg><use href="#i-pencil"/></svg></div><div class="label">新建空白预设<div class="sub">从平直曲线开始，在当前槽位上边听边调，随时可以撤销</div></div></button>
+          <button class="row action" id="btn-lib-save"><div class="icon" style="--c:#34C759"><svg><use href="#i-plus"/></svg></div><div class="label">把当前曲线存进库</div></button>
+          <button class="row action" id="btn-lib-import"><div class="icon" style="--c:#007AFF"><svg><use href="#i-import"/></svg></div><div class="label">导入 .astroeq 文件</div><svg class="chev"><use href="#i-chevron"/></svg></button>
+        </div>
+        <div class="group-footer">耳机里只有 3 个槽位，库存在电脑上，可以放任意多条。点一条可以在当前槽位上试听，不满意就撤销，槽位会恢复原样；满意了点“保存到耳机”才永久写进耳机。内置的 5 条是 Command Center 给 A50 的出厂预设，文件格式也和它通用。</div>
+      </div></section>
+
+      <!-- 语音 -->
+      <section class="page" data-page="voice" data-title="语音"><div class="page-inner">
+        <h1 class="large-title">语音</h1>
+
+        <div class="group-title">噪声门</div>
+        <div class="group needs-headset">
+          <div class="row seg-row"><div class="segmented" id="seg-gate">
+            <button data-value="0">直播</button><button data-value="1">夜间</button><button data-value="2">居家</button><button data-value="3">比赛</button>
+          </div></div>
+        </div>
+        <div class="group-footer" id="gate-desc"></div>
+
+        <div class="group-title">麦克风</div>
+        <div class="group needs-headset">
+          <div class="row slider-row">
+            <div class="row-head"><span class="name">麦克风音量</span><span class="head-right"><button class="reset-btn" data-reset="mic" title="恢复默认"><svg><use href="#i-undo"/></svg></button><span class="value" id="v-mic">—</span></span></div>
+            <div class="slider-line"><svg class="s-icon"><use href="#i-speaker-low"/></svg><div class="slider" id="sl-mic"></div><svg class="s-icon"><use href="#i-speaker"/></svg></div>
+          </div>
+          <div class="row slider-row">
+            <div class="row-head"><span class="name">侧音</span><span class="head-right"><button class="reset-btn" data-reset="side" title="恢复默认"><svg><use href="#i-undo"/></svg></button><span class="value" id="v-side">—</span></span></div>
+            <div class="slider-line"><svg class="s-icon"><use href="#i-speaker-low"/></svg><div class="slider" id="sl-side"></div><svg class="s-icon"><use href="#i-speaker"/></svg></div>
+          </div>
+        </div>
+        <div class="group-footer">侧音是在耳机里听到自己说话的音量。</div>
+
+        <div class="group-title">混音与提示音</div>
+        <div class="group needs-headset">
+          <div class="row slider-row">
+            <div class="row-head"><span class="name">开机默认平衡</span><span class="head-right"><button class="reset-btn" data-reset="bal" title="恢复默认"><svg><use href="#i-undo"/></svg></button><span class="value" id="v-bal">—</span></span></div>
+            <div class="slider-line"><svg class="s-icon"><use href="#i-chat"/></svg><div class="slider" id="sl-bal"></div><svg class="s-icon"><use href="#i-gamepad"/></svg></div>
+          </div>
+          <div class="row slider-row">
+            <div class="row-head"><span class="name">提示音音量</span><span class="head-right"><button class="reset-btn" data-reset="alert" title="恢复默认"><svg><use href="#i-undo"/></svg></button><span class="value" id="v-alert">—</span></span></div>
+            <div class="slider-line"><svg class="s-icon"><use href="#i-bell"/></svg><div class="slider" id="sl-alert"></div><svg class="s-icon"><use href="#i-bell"/></svg></div>
+          </div>
+        </div>
+      </div></section>
+
+      <!-- 诊断 -->
+      <section class="page" data-page="diag" data-title="诊断"><div class="page-inner">
+        <h1 class="large-title">诊断</h1>
+
+        <div class="group diag-summary">
+          <div class="row"><div class="icon" id="d-sum-icon" style="--c:#34C759"><svg><use href="#i-check"/></svg></div>
+            <div class="label"><div id="d-sum-title">正在读取记录…</div><div class="sub" id="d-sum-sub"></div></div></div>
+        </div>
+
+        <div class="group">
+          <button class="row action" id="btn-switch"><div class="icon" style="--c:#FF9500"><svg><use href="#i-power"/></svg></div><div class="label" id="btn-switch-label">我刚拨了关机，耳机没关</div></button>
+        </div>
+        <div class="group-footer">耳机没关的时候马上点（托盘右键菜单里也有）。会记下这一刻的状态，以及耳机和基站自己的日志，几次之后就能对比出规律。</div>
+
+        <div class="segmented" id="seg-range">
+          <button data-value="6">6 小时</button><button data-value="24">24 小时</button>
+          <button data-value="168">7 天</button><button data-value="720">30 天</button>
+        </div>
+
+        <div class="group-title">电量与状态</div>
+        <div class="group chart-card">
+          <div class="chart" id="d-chart"></div>
+        </div>
+        <div class="group-footer">浅灰色竖条表示那段时间程序没在运行，没有数据。曲线上方的圆点是异常事件，点它可以跳到下面的详情。</div>
+
+        <div class="group-title">事件</div>
+        <div id="d-timeline"></div>
+        <button class="more-btn" id="d-more">加载更早的事件</button>
+
+        <div class="group">
+          <button class="row action" id="btn-datafolder"><div class="icon" style="--c:#8E8E93"><svg><use href="#i-folder"/></svg></div><div class="label">打开数据文件夹</div></button>
+        </div>
+        <div class="group-footer" id="d-path"></div>
+      </div></section>
+
+      <!-- 设置 -->
+      <section class="page" data-page="settings" data-title="设置"><div class="page-inner">
+        <h1 class="large-title">设置</h1>
+        <div class="group">
+          <div class="row"><div class="icon" style="--c:#34C759"><svg><use href="#i-power"/></svg></div><div class="label">开机自动启动</div><div class="toggle" id="tg-autostart"></div></div>
+        </div>
+        <div class="group-footer">启动后只在托盘显示。诊断记录需要程序常驻后台。</div>
+
+        <div class="group-title">外观</div>
+        <div class="group">
+          <div class="row seg-row"><div class="segmented" id="seg-theme">
+            <button data-value="light">白天</button><button data-value="dark">黑夜</button><button data-value="auto">自动</button>
+          </div></div>
+        </div>
+        <div class="group-footer">“自动”跟随 Windows 的深浅色设置。</div>
+
+        <div class="group-title">语言</div>
+        <div class="group">
+          <div class="row seg-row"><div class="segmented" id="seg-lang">
+            <button data-value="auto">跟随系统</button><button data-value="zh" lang="zh-CN">中文</button><button data-value="en" lang="en">English</button>
+          </div></div>
+        </div>
+        <div class="group-footer">“跟随系统”按 Windows 的显示语言选择中文或英文。</div>
+
+        <div class="group">
+          <div class="row"><div class="icon" style="--c:#FF3B30"><svg><use href="#i-bell"/></svg></div><div class="label">异常时发送系统通知</div><div class="toggle" id="tg-notify"></div></div>
+        </div>
+        <div class="group-footer">基站断开、耳机短暂掉线、电量跳变、声卡异常等情况会弹出通知。所有事件都会记录在“诊断”页，不受这个开关影响。</div>
+
+        <div class="group">
+          <div class="row"><div class="icon" style="--c:#5856D6"><svg><use href="#i-headphones"/></svg></div><div class="label">持续读取耳机日志</div><div class="toggle" id="tg-hslog"></div></div>
+        </div>
+        <div class="group-footer">耳机开着时，每 2 秒通过无线读一次耳机固件自己的日志（耳机里只留最近 128 字节，很快会被覆盖）。用来查“拨了关机没关”和“自己关机”的原因。关掉后只在点“我刚拨了关机”时才读。</div>
+
+        <div class="group">
+          <button class="row action" id="btn-refresh"><div class="icon" style="--c:#007AFF"><svg><use href="#i-refresh"/></svg></div><div class="label">重新读取设备</div></button>
+        </div>
+
+        <div class="group-title">关于</div>
+        <div class="group">
+          <div class="row"><div class="icon" style="--c:#8E8E93"><svg><use href="#i-info"/></svg></div><div class="label">版本</div><div class="value">3.0.0</div></div>
+          <div class="row"><div class="icon" style="--c:#FF9500"><svg><use href="#i-chip"/></svg></div><div class="label">固件</div><div class="value small" id="v-fw">—</div></div>
+        </div>
+        <div class="group-footer">设备协议参考 eh-fifty（MIT 许可）。固件升级请使用官方程序。</div>
+      </div></section>
+    </main>
+
+    <button class="save-pill" id="save-pill"><span class="dot"></span>保存到耳机</button>
+
+
+    <div class="sheet-backdrop" id="sheet-backdrop">
+      <div class="sheet" id="sheet">
+        <div class="sheet-body">
+          <div class="sheet-title">重命名预设</div>
+          <input id="rename-input" maxlength="20" spellcheck="false" autocomplete="off">
+          <div class="sheet-hint">最多 20 个字节，英文和数字最稳妥。保存到耳机后才会永久生效。</div>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn primary" id="rename-ok">完成</button>
+          <button class="btn" id="rename-cancel">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="lib-backdrop">
+    <div class="sheet lib-sheet">
+      <div class="sheet-body">
+        <div class="sheet-title" id="lib-title"></div>
+        <input id="lib-name" maxlength="40" spellcheck="false" autocomplete="off">
+        <div class="lib-preview" id="lib-preview"></div>
+        <div class="lib-bands" id="lib-bands"></div>
+        <div class="sheet-hint" id="lib-hint"></div>
+        <div class="lib-tools" id="lib-tools">
+          <button class="btn subtle" id="lib-export">导出文件</button>
+          <button class="btn subtle" id="lib-rename">重命名</button>
+          <button class="btn subtle danger" id="lib-delete">删除</button>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn primary" id="lib-ok"></button>
+        <button class="btn" id="lib-cancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
